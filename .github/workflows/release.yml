@@ -188,8 +188,12 @@ jobs:
           - ${{ github.event.repository.name }}/proxy
 
     steps:
-      - uses: dataaxiom/ghcr-cleanup-action@d52806a0dc70b430571a37da1fde39733ffd640f # v1
+      - uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1.3.0
         with:
           package: ${{ matrix.package }}
           delete-untagged: true
           older-than: 1 day
+          # protects the whole image, including the untagged platform manifests of multi-arch tags
+          exclude-tags: "v*,latest,main"
+          # warn in the log if any multi-arch image is missing platform manifests
+          validate: true
