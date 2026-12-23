@@ -748,9 +748,9 @@ dependencies = [
 
 [[package]]
 name = "centaurus"
-version = "0.17.12"
+version = "0.18.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "17a8505a064bb6017c6b1919b886ad6f7132aa39d7ad74ecd259bdc867af6cbf"
+checksum = "150bfac66a33fa7403d334d93c9ca64ee5639137ab74428cb23731dcb5cf267c"
 dependencies = [
  "addr",
  "async-trait",
@@ -765,6 +765,7 @@ dependencies = [
  "governor",
  "hmac",
  "http",
+ "ipnet",
  "object_store",
  "sea-orm",
  "sea-orm-migration",
