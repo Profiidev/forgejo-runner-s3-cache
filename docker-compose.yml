@@ -1,6 +1,6 @@
 services:
   backend:
-    image: ghcr.io/profiidev/images/rust-musl-watch:main@sha256:b40f893446b80ba8d5c5ac9c80031b92b4355a21b388fd3b2c30fc1830ecb03e
+    image: ghcr.io/profiidev/images/rust-musl-watch:main@sha256:cb3003198f81e153990081d219376e274365f244a21000140e5abdf90c27013f
     user: "${HOST_UID:-0}:${HOST_GID:-0}"
     volumes:
       - ./backend:/app
@@ -16,7 +16,7 @@ services:
         condition: service_healthy
 
   postgres:
-    image: postgres:18@sha256:3a4264520e121176619f54ff867d12774bc81e95e7b84db58d63bccdb6144b81
+    image: postgres:18@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc
     restart: unless-stopped
     volumes:
       - ./postgres:/var/lib/postgresql
@@ -37,7 +37,7 @@ services:
       start_interval: 1s
 
   docker-in-docker:
-    image: docker:dind@sha256:9e79b879b177fbd72c34376a3dd3d91747da5db49e1f560f76aea59561471977
+    image: docker:dind@sha256:2e5afaf0dca61bfd7da2939d4d446772b9fdcd2f9da0d18a4613d4a454dfb30c
     container_name: "docker_dind"
     privileged: "true"
     command: ["dockerd", "-H", "tcp://0.0.0.0:2375", "--tls=false"]
